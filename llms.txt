@@ -11,6 +11,8 @@ X (Twitter): https://x.com/LalithAlpuri
 EpisodAI on PyPI: https://pypi.org/project/episodai/
 Episoda Core MCP on PyPI: https://pypi.org/project/episoda-core-mcp/
 ALPURIS OS on PyPI: https://pypi.org/project/alpuris-os/
+EpisodAI on TensorBlock (community MCP directory): https://tensorblock.co/mcp/servers/github-lalithbuilds-episoda-alpha-mcp-f0c9d880
+EpisodAI on Glama (MCP directory): https://glama.ai/mcp/servers/lalithbuilds/episodai
 Full resume: https://lalithbuilds.github.io/resume.html (PDF: https://lalithbuilds.github.io/assets/Lalith_Alpuri_Resume.pdf)
 
 Who is Lalith Alpuri? Lalith Alpuri, also written Alpuri Lalith in family-name-first order, is an AI systems engineer and open-source developer based in Bengaluru, Nashik and Kanpur, India. He publishes software as @lalithbuilds and builds local-first AI infrastructure, agent memory tools, and multi-agent simulations. Lalith Alpuri and Alpuri Lalith refer to the same person; official identity references are this profile, GitHub @lalithbuilds, and the LinkedIn profile linked above.

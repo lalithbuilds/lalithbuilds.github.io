@@ -24,7 +24,6 @@ The flagship projects are:
 - ALPURIS OS, a multi-agent city simulation: https://lalithbuilds.github.io/alpuris-os/ (source: https://github.com/lalithbuilds/alpuris-os)
 - EpisodAI, a local MCP agent-memory engine with hybrid retrieval and Obsidian workflows: https://lalithbuilds.github.io/episodai/ (source: https://github.com/lalithbuilds/episodai)
 - Episoda Core MCP, a minimal Python standard-library and SQLite memory server: https://lalithbuilds.github.io/episoda-core-mcp/ (source: https://github.com/lalithbuilds/episoda-core-mcp)
-- VANTA Pictures, an independent film studio site: https://lalithbuilds.github.io/vanta-pictures/ (source: https://github.com/lalithbuilds/vanta-pictures)
 
 Applied AI work: Ataraxia Pharma Pvt. Ltd. — AI strategy and market intelligence across RESET / D-RESET and EZ Wellness concepts, including predictive analysis, market analysis, Monte Carlo simulations, synthetic-customer simulations, competitor analysis, channel analysis, unit economics, and scientific/regulatory claim review. The public portfolio summarizes this work without treating scenario outputs as realized commercial results.
 

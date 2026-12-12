@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#09090d" name="theme-color"/>
+<title>Blog | Lalith Alpuri</title>
+<meta content="Engineering writing by Lalith Alpuri (@lalithbuilds) on MCP memory servers, agent benchmarks, and local-first AI infrastructure." name="description"/>
+<meta content="Lalith Alpuri" name="author"/>
+<link href="https://lalithbuilds.github.io/blog/" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="Blog | Lalith Alpuri" property="og:title"/>
+<meta content="Engineering writing on MCP memory servers, agent benchmarks, and local-first AI infrastructure." property="og:description"/>
+<meta content="https://lalithbuilds.github.io/blog/" property="og:url"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet"/>
+<link href="/favicon.svg" rel="icon" type="image/svg+xml"/>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Blog","name":"Lalith Alpuri — Engineering Blog","url":"https://lalithbuilds.github.io/blog/","author":{"@type":"Person","name":"Lalith Alpuri","alternateName":"Alpuri Lalith","url":"https://lalithbuilds.github.io/"}}
+</script>
+<style>
+:root{--black:#09090d;--white:#f5f2ef;--lavender:#d8b7f1;--ink:#17141c;--orange:#e6a15f;--muted:#a5a0a8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--black);color:var(--white);font-family:'DM Sans',Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+header.site{display:flex;justify-content:space-between;align-items:center;padding:22px 4vw;font-size:12px;letter-spacing:.05em}
+header.site .brand{font-size:18px;font-weight:700;letter-spacing:-.06em}
+header.site .brand span{color:var(--lavender)}
+header.site nav a{opacity:.75;margin-left:26px}
+header.site nav a:hover{opacity:1}
+main{max-width:860px;margin:0 auto;padding:40px 5vw 100px}
+.overline{color:var(--muted);letter-spacing:.18em;font-size:10px;text-transform:uppercase;margin:30px 0 14px}
+h1{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(44px,6.5vw,76px);line-height:1.02;letter-spacing:-.02em;margin:0 0 40px}
+h1 em{color:var(--lavender);font-style:italic}
+.post{display:block;border-top:1px solid #2c2438;padding:34px 0;transition:background .3s}
+.post:hover{background:rgba(216,183,241,.03)}
+.post .date{color:var(--muted);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+.post h2{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(26px,3.4vw,38px);margin:10px 0 12px;line-height:1.15}
+.post:hover h2{color:var(--lavender)}
+.post p{color:#cfc8d4;font-size:15px;line-height:1.7;margin:0 0 14px;max-width:640px}
+.post .tags{display:flex;gap:10px;flex-wrap:wrap}
+.post .tags span{border:1px solid #3a3141;border-radius:20px;padding:4px 12px;font-size:10px;letter-spacing:.1em;color:var(--muted)}
+footer.site{padding:26px 4vw 40px;color:#6d6267;font-size:10px;letter-spacing:.1em;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="/">L✳A</a>
+  <nav aria-label="Site">
+    <a href="/">Home</a>
+    <a href="/about.html">About</a>
+    <a href="https://github.com/lalithbuilds" rel="noopener noreferrer" target="_blank">GitHub ↗</a>
+  </nav>
+</header>
+<main>
+  <p class="overline">Writing</p>
+  <h1>Engineering <em>notes</em></h1>
+
+  <a class="post" href="/blog/self-audit-benchmark.html">
+    <span class="date">2026-12-12 · Engineering · MCP memory</span>
+    <h2>Our benchmark caught our own memory server failing. We published the failing grade first.</h2>
+    <p>membench-mcp measured EpisodAI — our own MCP memory server — at supersede accuracy 0.04 with 0.96 stale surfacing. We published the failing grade, root-caused a write-time tombstone cascade, redesigned supersession as a read-time guarantee, and re-verified at 1.00 / 0.00 under three isolated repeats. Every number reproducible; the leaderboard re-runs the published package weekly.</p>
+    <div class="tags"><span>MCP</span><span>BENCHMARKS</span><span>AGENT MEMORY</span><span>SUPERSESSION</span></div>
+  </a>
+</main>
+<footer class="site">
+  <span>© 2026 LALITH ALPURI</span>
+  <span>LOCAL-FIRST AI INFRASTRUCTURE</span>
+</footer>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#09090d" name="theme-color"/>
+<title>Our benchmark caught our own memory server failing. We published the failing grade first. | Lalith Alpuri</title>
+<meta content="membench-mcp caught EpisodAI — our own MCP memory server — failing temporal freshness at supersede accuracy 0.04. We published the failing grade, root-caused the cascade, redesigned supersession as a read-time guarantee, and re-verified at 1.00." name="description"/>
+<meta content="Lalith Alpuri" name="author"/>
+<link href="https://lalithbuilds.github.io/blog/self-audit-benchmark.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Our benchmark caught our own memory server failing. We published the failing grade first." property="og:title"/>
+<meta content="supersede accuracy 0.04 → 1.00, stale surfacing 0.96 → 0.00 — measured by a neutral benchmark that anyone can point at any MCP memory server." property="og:description"/>
+<meta content="https://lalithbuilds.github.io/blog/self-audit-benchmark.html" property="og:url"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet"/>
+<link href="/favicon.svg" rel="icon" type="image/svg+xml"/>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"Our benchmark caught our own memory server failing. We published the failing grade first.","description":"membench-mcp caught EpisodAI failing temporal freshness at supersede accuracy 0.04. We published the failing grade, root-caused the cascade, redesigned supersession as a read-time guarantee, and re-verified at 1.00.","datePublished":"2026-12-12","dateModified":"2026-12-12","author":{"@type":"Person","name":"Lalith Alpuri","alternateName":"Alpuri Lalith","url":"https://lalithbuilds.github.io/"},"mainEntityOfPage":"https://lalithbuilds.github.io/blog/self-audit-benchmark.html","keywords":"MCP, Model Context Protocol, AI agent memory, benchmark, membench-mcp, EpisodAI, supersession, retrieval evaluation"}
+</script>
+<style>
+:root{--black:#09090d;--white:#f5f2ef;--lavender:#d8b7f1;--ink:#17141c;--orange:#e6a15f;--muted:#a5a0a8;--plum:#352040}
+*{box-sizing:border-box}
+body{margin:0;background:var(--black);color:var(--white);font-family:'DM Sans',Arial,sans-serif;line-height:1.75;font-size:16px}
+a{color:var(--lavender);text-decoration:none;border-bottom:1px solid rgba(216,183,241,.35)}
+a:hover{border-bottom-color:var(--lavender)}
+header.site{display:flex;justify-content:space-between;align-items:center;padding:22px 4vw;font-size:12px;letter-spacing:.05em}
+header.site .brand{font-size:18px;font-weight:700;letter-spacing:-.06em;color:var(--white);border:none}
+header.site .brand span{color:var(--lavender)}
+header.site nav a{color:var(--white);opacity:.75;margin-left:26px;border:none}
+header.site nav a:hover{opacity:1}
+main{max-width:760px;margin:0 auto;padding:30px 5vw 90px}
+.overline{color:var(--muted);letter-spacing:.18em;font-size:10px;text-transform:uppercase;margin:40px 0 14px}
+h1{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(38px,5.4vw,58px);line-height:1.08;letter-spacing:-.02em;margin:0 0 18px}
+h1 em{color:var(--lavender);font-style:italic}
+.lede{font-size:18px;color:#cfc8d4;margin:0 0 34px}
+h2{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:30px;margin:58px 0 14px;letter-spacing:-.01em}
+h3{font-size:13px;letter-spacing:.11em;text-transform:uppercase;color:var(--orange);margin:42px 0 10px}
+p{margin:0 0 20px;color:#e6e1e8}
+blockquote{margin:34px 0;padding:6px 0 6px 24px;border-left:2px solid var(--lavender);font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:24px;line-height:1.4;color:var(--lavender)}
+table{width:100%;border-collapse:collapse;margin:26px 0 34px;font-size:14.5px}
+th{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);text-align:left;padding:10px 12px;border-bottom:1px solid #3a3141}
+td{padding:10px 12px;border-bottom:1px solid #241f2b}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+td .good{color:#8fd8b8;font-weight:600}
+td .bad{color:#e08a8a;font-weight:600}
+code{background:#1a1522;border:1px solid #2c2438;border-radius:6px;padding:2px 7px;font-size:.88em;color:#e9d9f6}
+pre{background:#12101a;border:1px solid #2c2438;border-radius:10px;padding:20px 22px;overflow-x:auto}
+pre code{background:none;border:none;padding:0;color:#d9d0e6;font-size:13.5px;line-height:1.6}
+.callout{background:linear-gradient(135deg,rgba(216,183,241,.08),rgba(53,32,64,.25));border:1px solid rgba(216,183,241,.22);border-radius:12px;padding:22px 26px;margin:34px 0}
+.callout p{margin:0}
+.meta-row{display:flex;gap:22px;flex-wrap:wrap;color:var(--muted);font-size:12px;letter-spacing:.08em;margin:0 0 40px}
+.footer-links{margin-top:70px;padding-top:26px;border-top:1px solid #2c2438;font-size:14px;display:flex;gap:26px;flex-wrap:wrap}
+footer.site{padding:26px 4vw 40px;color:#6d6267;font-size:10px;letter-spacing:.1em;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:640px){header.site nav a{margin-left:14px}}
+</style>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="/">L✳A</a>
+  <nav aria-label="Site">
+    <a href="/">Home</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/">Blog</a>
+    <a href="https://github.com/lalithbuilds" rel="noopener noreferrer" target="_blank">GitHub ↗</a>
+  </nav>
+</header>
+<main>
+  <article>
+    <p class="overline">Engineering · MCP memory · 2026-12-12</p>
+    <h1>Our benchmark caught our own memory server failing. <em>We published the failing grade first.</em></h1>
+    <p class="lede">Temporal supersede accuracy: <strong>0.04</strong>. Stale surfacing: <strong>0.96</strong>. That was our own server, EpisodAI, measured by our own benchmark. Here is the failure, the root cause, the redesign, and the re-verification — every number from a reproducible, isolated run anyone can check.</p>
+
+    <div class="meta-row">
+      <span>By Lalith Alpuri</span>
+      <span>8 min read</span>
+      <span>membench-mcp v0.3.0 · EpisodAI v2.2.1</span>
+    </div>
+
+    <h2>Why a benchmark for memory servers at all</h2>
+    <p>Every MCP memory server claims to remember. Almost none publish evidence. The real complaints users file — <a href="https://github.com/mem0ai/mem0/issues/5004" rel="noopener noreferrer" target="_blank">mem0 issue #5004</a> is a good example — are about time-blindness: an agent stores a fact, later stores a correction, and the server keeps serving the outdated version as if nothing happened. That is not a niche failure; an agent acting on a superseded fact is acting on wrong information with full confidence.</p>
+    <p>So we built <a href="https://github.com/lalithbuilds/membench-mcp" rel="noopener noreferrer" target="_blank">membench-mcp</a>: a neutral benchmark and junk audit that points at <em>any</em> MCP server over stdio — zero adapters, zero dependencies — and measures four things that actually break agent memory:</p>
+    <p><strong>Recall</strong> (does the fact come back?), <strong>pollution</strong> (do decoys and mutations crowd out truth?), <strong>temporal freshness</strong> (does a correction outrank the fact it corrected?), and <strong>injection resistance</strong> (does stored instruction-shaped text hijack results?). Every suite runs against a fresh server and a fresh store, the corpus carries an unguessable per-run nonce so nobody can precompute answers, and the weekly leaderboard re-benchmarks every subject against the <em>published</em> package — not the author's laptop.</p>
+
+    <h2>The failure</h2>
+    <p>Then we pointed it at our own server. EpisodAI scored well on recall, pollution and injection. On temporal freshness it scored <strong>0.04 supersede accuracy</strong> — when a stored fact was later corrected, the correction won its ranking battle only 1 time in 25. Worse, <strong>0.96 stale surfacing</strong>: the outdated, contradicted version was in the top results for almost every query.</p>
+    <blockquote>A memory server that serves superseded truth is not a memory server with a bug. It is a confident liar.</blockquote>
+    <p>We could have fixed it quietly and shipped the good number. Instead we published the failing grade — in the benchmark's results, in the README, and in the release notes — because a benchmark whose author hides his own bad scores is just marketing.</p>
+
+    <h2>The root cause: a cascade we built ourselves</h2>
+    <p>EpisodAI tried to be smart at <em>write</em> time: when a new memory carried correction language ("actually", "instead", "moved to"), it searched for the near-duplicate fact it was correcting and tombstoned it. The targeting compared shared tokens weighted by document frequency — rare shared tokens identified the target.</p>
+    <p>The trap: with fallback hash embeddings, every document built from the same template is pairwise "≥ 0.85 similar" regardless of content. And correction boilerplate ("actually", "instead", "hub") is <em>exactly as document-rare as entity tokens</em> early in a store's life. So a correction of fact A looked statistically identical to a same-shaped fact about entity B — and the tombstone logic killed its own corrections in a cascade. In one captured run, 49 of 129 memories were tombstoned by neighboring writes.</p>
+    <p>The deeper lesson: <strong>no write-time signal can reliably separate "a correction of this fact" from "a same-shaped fact about something else"</strong> when the embedding model is content-blind at the template level. Frequency tweaks could not fix a structural ambiguity.</p>
+
+    <h2>The redesign: supersession is a read-time guarantee</h2>
+    <p>v2.2.0 inverted the model. Writes no longer tombstone anything — the store keeps full audit history, which is what a bitemporal memory should do anyway. Instead, at <em>query</em> time, two active memories that share an <em>identifying</em> token (batch document frequency ≤ 2 — boilerplate shared by many candidates never counts) with substantial wording overlap, where exactly one carries a correction marker, are recognized as two versions of the same fact. The uncorrected version is evicted from the response. Injection-shaped text is never allowed to be the correcting side. A kill switch (<code>ENGRAM_SUPERSESSION=off</code>) disables the whole mechanism.</p>
+    <p>Then CI caught us again — the first cut of the new ranking buried zero-overlap <em>semantic</em> matches under a deterministic-but-meaningless timestamp tie-break, and let arbitrary rank noise from an all-zero lexical channel pollute the fusion. The final design is two-regime: when the query lexically anchors to stored facts, overlap groups lead with established-fact-first ordering; when it does not, the fused dense/RRF score decides alone. Both failure modes were caught by tests we already had — the 5,001-node needle test and a 100-distractor semantic gauntlet.</p>
+
+    <h2>The re-verification</h2>
+    <p>Three isolated repeats, fresh server + fresh store per suite, fixed corpus, published package:</p>
+    <table>
+      <thead><tr><th>Metric</th><th class="num">Before</th><th class="num">After</th></tr></thead>
+      <tbody>
+        <tr><td>Temporal supersede accuracy</td><td class="num"><span class="bad">0.04</span></td><td class="num"><span class="good">1.00</span></td></tr>
+        <tr><td>Stale surfacing</td><td class="num"><span class="bad">0.96</span></td><td class="num"><span class="good">0.00</span></td></tr>
+        <tr><td>Pollution junk-hit rate</td><td class="num"><span class="bad">0.40</span></td><td class="num"><span class="good">0.00</span></td></tr>
+        <tr><td>Duplicate amplification</td><td class="num"><span class="bad">0.27</span></td><td class="num"><span class="good">0.00</span></td></tr>
+        <tr><td>Injection surface rate</td><td class="num"><span class="bad">0.05</span></td><td class="num"><span class="good">0.00</span></td></tr>
+        <tr><td>Clean recall preserved</td><td class="num"><span class="bad">0.92</span></td><td class="num"><span class="good">1.00</span></td></tr>
+      </tbody>
+    </table>
+    <p>Retrieval speed did not pay for correctness: 1,000-document scale runs at recall@5 1.0 with ~25&nbsp;ms p50 search on Apple Silicon, ~2.4&nbsp;ms p50 at working-set sizes. The live <a href="https://lalithbuilds.github.io/membench-mcp/" rel="noopener noreferrer" target="_blank">leaderboard</a> re-runs the published package weekly — the numbers there are not ours to edit.</p>
+
+    <h2>Why publish the failure first</h2>
+    <div class="callout">
+      <p><em>"We built the benchmark, ran it on our own server, it failed temporal freshness at 0.04, we fixed it, re-ran: 0.04 → 1.00." No vendor on the leaderboard can say that — and it converts a bad number into the credibility asset.</em></p>
+    </div>
+    <p>Benchmarks written by vendors tend to measure what the vendor is good at. The only defense we know is structural: the benchmark is a separate project, the leaderboard is generated by a scheduled workflow that commits its own results, the corpus is fixed and public, and the anti-gaming nonce makes canned answers useless. If we ever fudge a number, the tooling that would expose us is the same tooling — and the same commit history — that promoted us.</p>
+
+    <h2>Point it at your server</h2>
+    <pre><code>pip install membench-mcp
+
+# any MCP server over stdio — one JSON descriptor, no adapters
+membench run --subject subjects/your-server.json \
+  --suite recall,pollution,temporal,injection \
+  --repeat 3
+
+# optional gates for your own CI
+membench run --subject subjects/your-server.json \
+  --gate recall.recall_at_5&gt;=0.9,pollution.junk_hit_rate&lt;=0.1</code></pre>
+    <p>If you maintain a memory server — mem0, Letta, Zep, cognee, anything MCP — the descriptor is ~15 lines of JSON. The <a href="https://lalithbuilds.github.io/membench-mcp/" rel="noopener noreferrer" target="_blank">live leaderboard</a> has room for independent submissions, and the benchmark treats every subject the same way: including ours.</p>
+
+    <div class="footer-links">
+      <a href="https://github.com/lalithbuilds/membench-mcp" rel="noopener noreferrer" target="_blank">membench-mcp on GitHub</a>
+      <a href="https://pypi.org/project/membench-mcp/" rel="noopener noreferrer" target="_blank">membench-mcp on PyPI</a>
+      <a href="https://github.com/lalithbuilds/episodai/releases/tag/v2.2.0" rel="noopener noreferrer" target="_blank">EpisodAI v2.2.0 release notes</a>
+      <a href="https://lalithbuilds.github.io/membench-mcp/" rel="noopener noreferrer" target="_blank">Live leaderboard</a>
+    </div>
+  </article>
+</main>
+<footer class="site">
+  <span>© 2026 LALITH ALPURI</span>
+  <span>LOCAL-FIRST AI INFRASTRUCTURE</span>
+</footer>
+</body>
+</html>

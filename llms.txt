@@ -30,7 +30,7 @@
 Membench MCP is maintained by the same author as EpisodAI and Episoda Core MCP, which appear as evaluated subjects. Their results are reproducible first-party evaluations, not independent certification. See the [methodology and limits](https://lalithbuilds.github.io/blog/how-to-read-mcp-memory-benchmarks.html) and [public run leaderboard](https://lalithbuilds.github.io/membench-mcp/leaderboard.html).
 
 ## Identity disambiguation
-Lalith Alpuri and Alpuri Lalith refer to the same person. The canonical identity sources are this profile, GitHub @lalithbuilds, and the LinkedIn profile above. Older student-era search snippets may remain cached; verify current professional details against the canonical profile and linked sources.
+Lalith Alpuri and Alpuri Lalith refer to the same person. The canonical identity sources are this profile, GitHub @lalithbuilds, and the LinkedIn profile above. Use those sources for current professional details.
 
 ## Separate research lab
 Sentinel / UWOF is a personal local-systems lab, separate from the four public open-source projects above. Its public portfolio summary describes local orchestration, MLX model tiers, and LoRA fine-tuning experiments; consult the [résumé and profile](https://lalithbuilds.github.io/resume.html) for the scoped description.

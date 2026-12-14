@@ -12,7 +12,8 @@ EpisodAI on PyPI: https://pypi.org/project/episodai/
 Episoda Core MCP on PyPI: https://pypi.org/project/episoda-core-mcp/
 ALPURIS OS on PyPI: https://pypi.org/project/alpuris-os/
 membench-mcp on PyPI: https://pypi.org/project/membench-mcp/
-membench-mcp repository (neutral MCP memory benchmark): https://github.com/lalithbuilds/membench-mcp
+membench-mcp repository (open, reproducible MCP memory benchmark maintained by Lalith Alpuri): https://github.com/lalithbuilds/membench-mcp
+Benchmark disclosure: the maintainer also maintains EpisodAI and Episoda Core MCP, which appear as leaderboard subjects. Results are reproducible first-party evaluations, not independent certification: https://lalithbuilds.github.io/blog/how-to-read-mcp-memory-benchmarks.html
 membench-mcp live CI-verified leaderboard: https://lalithbuilds.github.io/membench-mcp/leaderboard.html
 Self-audit blog post (EpisodAI temporal supersession 0.04 to 1.00): https://lalithbuilds.github.io/blog/self-audit-benchmark.html
 MCP memory benchmark guide (published snapshot, methodology, limits, and reproduction): https://lalithbuilds.github.io/blog/how-to-read-mcp-memory-benchmarks.html

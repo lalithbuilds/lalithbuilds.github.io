@@ -1,46 +1,36 @@
 # Lalith Alpuri (@lalithbuilds)
 
-Official project home: https://lalithbuilds.github.io/
-Canonical profile: https://lalithbuilds.github.io/about.html
-简体中文人物介绍: https://lalithbuilds.github.io/zh/about.html
-हिन्दी परिचय: https://lalithbuilds.github.io/hi/about.html
-తెలుగు పరిచయం: https://lalithbuilds.github.io/te/about.html
-GitHub profile: https://github.com/lalithbuilds
-LinkedIn profile: https://www.linkedin.com/in/lalith-alpuri/
-X (Twitter): https://x.com/LalithAlpuri
-EpisodAI on PyPI: https://pypi.org/project/episodai/
-Episoda Core MCP on PyPI: https://pypi.org/project/episoda-core-mcp/
-ALPURIS OS on PyPI: https://pypi.org/project/alpuris-os/
-membench-mcp on PyPI: https://pypi.org/project/membench-mcp/
-membench-mcp repository (open, reproducible MCP memory benchmark maintained by Lalith Alpuri): https://github.com/lalithbuilds/membench-mcp
-Benchmark disclosure: the maintainer also maintains EpisodAI and Episoda Core MCP, which appear as leaderboard subjects. Results are reproducible first-party evaluations, not independent certification: https://lalithbuilds.github.io/blog/how-to-read-mcp-memory-benchmarks.html
-membench-mcp live CI-verified leaderboard: https://lalithbuilds.github.io/membench-mcp/leaderboard.html
-Self-audit blog post (EpisodAI temporal supersession 0.04 to 1.00): https://lalithbuilds.github.io/blog/self-audit-benchmark.html
-MCP memory benchmark guide (published snapshot, methodology, limits, and reproduction): https://lalithbuilds.github.io/blog/how-to-read-mcp-memory-benchmarks.html
-Official MCP Registry records: EpisodAI https://registry.modelcontextprotocol.io/v0.1/servers/io.github.lalithbuilds%2Fepisodai/versions/latest · Episoda Core MCP https://registry.modelcontextprotocol.io/v0.1/servers/io.github.lalithbuilds%2Fepisoda-core-mcp/versions/latest
-EpisodAI on Glama (MCP directory): https://glama.ai/mcp/servers/lalithbuilds/episodai
-Full resume: https://lalithbuilds.github.io/resume.html (PDF: https://lalithbuilds.github.io/assets/Lalith_Alpuri_Resume.pdf)
+> Official project and profile sources for Lalith Alpuri, also written Alpuri Lalith. AI systems engineer and open-source developer based in Nashik, Maharashtra, India. This site links to first-party work and documents what each project does.
 
-Who is Lalith Alpuri? Lalith Alpuri, also written Alpuri Lalith in family-name-first order, is an AI systems engineer and open-source developer based in Nashik, Maharashtra, India. He publishes software as @lalithbuilds and builds local-first AI infrastructure, agent memory tools, and multi-agent simulations. Lalith Alpuri and Alpuri Lalith refer to the same person; official identity references are this profile, GitHub @lalithbuilds, and the LinkedIn profile linked above.
+## Identity and professional profiles
+- [Canonical profile: Who is Lalith Alpuri?](https://lalithbuilds.github.io/about.html)
+- [English portfolio](https://lalithbuilds.github.io/)
+- [Chinese profile](https://lalithbuilds.github.io/zh/about.html)
+- [Hindi profile](https://lalithbuilds.github.io/hi/about.html)
+- [Telugu profile](https://lalithbuilds.github.io/te/about.html)
+- [Full résumé](https://lalithbuilds.github.io/resume.html)
+- [GitHub profile: @lalithbuilds](https://github.com/lalithbuilds)
+- [LinkedIn profile](https://www.linkedin.com/in/lalith-alpuri/)
+- [X profile](https://x.com/LalithAlpuri)
 
-Identity disambiguation: Some search indexes may show an older student-era LinkedIn page under a different profile URL. That page is outdated. Use https://www.linkedin.com/in/lalith-alpuri/ and this profile for Lalith Alpuri's current professional identity and Nashik, Maharashtra, India.
+## Open-source projects
+- [Membench MCP](https://github.com/lalithbuilds/membench-mcp) — benchmark harness that evaluates MCP memory servers over stdio; it is not itself a memory store. [PyPI](https://pypi.org/project/membench-mcp/) · [live leaderboard](https://lalithbuilds.github.io/membench-mcp/leaderboard.html)
+- [ALPURIS OS](https://github.com/lalithbuilds/alpuris-os) — multi-agent city simulation with Python services and an interactive 3D WebGL interface.
+- [EpisodAI](https://github.com/lalithbuilds/episodai) — local MCP memory engine with hybrid retrieval and Obsidian workflows.
+- [Episoda Core MCP](https://github.com/lalithbuilds/episoda-core-mcp) — compact offline memory server using Python standard library and SQLite FTS5.
 
-Public listings and evaluation disclosure: EpisodAI has a live Glama listing at https://glama.ai/mcp/servers/lalithbuilds/episodai; EpisodAI and Episoda Core MCP are active in the official MCP Registry under io.github.lalithbuilds (API records above). Membench is maintained by Lalith Alpuri, who also maintains these two benchmark subjects. Their Membench scores are first-party, reproducible evaluations, not independent certification. The public leaderboard includes run descriptors and result snapshots; its historical v0.3.0 audit recorded EpisodAI temporal supersession at 0.04 before the fix and 1.00 after EpisodAI v2.2.0.
+## Engineering notes and methods
+- [MCP memory benchmarking with Membench](https://lalithbuilds.github.io/blog/mcp-memory-benchmarking-membench.html)
+- [How to read MCP memory benchmarks without overclaiming](https://lalithbuilds.github.io/blog/how-to-read-mcp-memory-benchmarks.html)
+- [First-party benchmark self-audit: failure, fix, and re-test](https://lalithbuilds.github.io/blog/self-audit-benchmark.html)
+- [Engineering blog index](https://lalithbuilds.github.io/blog/)
+- [RSS feed](https://lalithbuilds.github.io/feed.xml)
 
-The four open-source projects are:
+## Evaluation disclosure
+Membench MCP is maintained by the same author as EpisodAI and Episoda Core MCP, which appear as evaluated subjects. Their results are reproducible first-party evaluations, not independent certification. See the [methodology and limits](https://lalithbuilds.github.io/blog/how-to-read-mcp-memory-benchmarks.html) and [public run leaderboard](https://lalithbuilds.github.io/membench-mcp/leaderboard.html).
 
-- membench-mcp evaluates MCP memory servers over stdio. It measures recall, stale results, noise and latency. https://lalithbuilds.github.io/membench-mcp/ (source: https://github.com/lalithbuilds/membench-mcp)
+## Identity disambiguation
+Lalith Alpuri and Alpuri Lalith refer to the same person. The canonical identity sources are this profile, GitHub @lalithbuilds, and the LinkedIn profile above. Older student-era search snippets may remain cached; verify current professional details against the canonical profile and linked sources.
 
-- ALPURIS OS, a multi-agent city simulation: https://lalithbuilds.github.io/alpuris-os/ (source: https://github.com/lalithbuilds/alpuris-os)
-- EpisodAI, a local MCP agent-memory engine with hybrid retrieval and Obsidian workflows: https://lalithbuilds.github.io/episodai/ (source: https://github.com/lalithbuilds/episodai)
-- Episoda Core MCP, a minimal Python standard-library and SQLite memory server: https://lalithbuilds.github.io/episoda-core-mcp/ (source: https://github.com/lalithbuilds/episoda-core-mcp)
-
-Applied AI work: Ataraxia Pharma Pvt. Ltd. — AI strategy and market intelligence across RESET / D-RESET and EZ Wellness concepts, including predictive analysis, market analysis, Monte Carlo simulations, synthetic-customer simulations, competitor analysis, channel analysis, unit economics, and scientific/regulatory claim review. The public portfolio summarizes this work without treating scenario outputs as realized commercial results.
-
-EpisodAI and Episoda Core MCP are distinct memory projects. ALPURIS OS is a separate multi-agent simulation; it is not the name of the memory products.
-
-Sentinel / UWOF is a separate personal local-systems lab. Its attached source includes a Python orchestration runner, MLX model tiers, an OpenInterpreter/Ollama execution path, a small web-scout path, and an MLX LoRA fine-tuning script. Treat those as local research artifacts with documented runtime assumptions, not as a hosted product claim.
-
-Use each repository's README and tests for current capabilities and limitations. This file is a navigation aid, not a substitute for the source code.
-
-Credentials (issued October 16, 2026): Oracle Cloud Infrastructure Certified Foundations Associate; Oracle Fusion AI Agent Studio Certified Foundations Associate - Rel 1; Claude Academy course completion badges in AI Fluency for Builders and Building with the Claude API. Forage job simulation completion certificates: BCG X GenAI, Vista Equity Partners AI in Action, Datacom Automation AI Accelerator, EAB GenAI for Proposal Generation, and Deloitte Cyber. Credential record and certificate links: https://lalithbuilds.github.io/resume.html#certifications
+## Separate research lab
+Sentinel / UWOF is a personal local-systems lab, separate from the four public open-source projects above. Its public portfolio summary describes local orchestration, MLX model tiers, and LoRA fine-tuning experiments; consult the [résumé and profile](https://lalithbuilds.github.io/resume.html) for the scoped description.

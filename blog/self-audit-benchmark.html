@@ -4,13 +4,13 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="#09090d" name="theme-color"/>
-<title>Our benchmark caught our own memory server failing. We published the failing grade first. | Lalith Alpuri</title>
-<meta content="membench-mcp caught EpisodAI — our own MCP memory server — failing temporal freshness at supersede accuracy 0.04. We published the failing grade, root-caused the cascade, redesigned supersession as a read-time guarantee, and re-verified at 1.00." name="description"/>
+<title>Our Benchmark Found a Failure in EpisodAI | Lalith Alpuri</title>
+<meta content="How Membench MCP exposed an EpisodAI temporal-memory failure, how we fixed it, and the reproducible re-test—disclosed with its limits." name="description"/>
 <meta content="Lalith Alpuri" name="author"/>
 <link href="https://lalithbuilds.github.io/blog/self-audit-benchmark.html" rel="canonical"/>
 <meta content="article" property="og:type"/>
-<meta content="Our benchmark caught our own memory server failing. We published the failing grade first." property="og:title"/>
-<meta content="supersede accuracy 0.04 → 1.00, stale surfacing 0.96 → 0.00 — measured by an open, reproducible harness; these are first-party evaluations, not independent certification." property="og:description"/>
+<meta content="Our Benchmark Found a Failure in EpisodAI" property="og:title"/>
+<meta content="How Membench MCP exposed an EpisodAI temporal-memory failure, how we fixed it, and the reproducible re-test—disclosed with its limits." property="og:description"/>
 <meta content="https://lalithbuilds.github.io/blog/self-audit-benchmark.html" property="og:url"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
@@ -56,6 +56,7 @@ pre code{background:none;border:none;padding:0;color:#d9d0e6;font-size:13.5px;li
 footer.site{padding:26px 4vw 40px;color:#6d6267;font-size:10px;letter-spacing:.1em;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 @media(max-width:640px){header.site nav a{margin-left:14px}}
 </style>
+<link rel="alternate" type="application/rss+xml" title="Lalith Alpuri engineering notes" href="https://lalithbuilds.github.io/feed.xml"/>
 </head>
 <body>
 <header class="site">

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="theme-color" content="#09090d"/>
+<title>MCP Memory Benchmarking with Membench | Lalith Alpuri</title>
+<meta name="description" content="See how Membench MCP evaluates AI agent memory servers over stdio with isolated, reproducible tests for recall, noise, stale facts, latency, and scale."/>
+<meta name="author" content="Lalith Alpuri"/>
+<link rel="canonical" href="https://lalithbuilds.github.io/blog/mcp-memory-benchmarking-membench.html"/>
+<link rel="alternate" type="application/rss+xml" title="Lalith Alpuri engineering notes" href="https://lalithbuilds.github.io/feed.xml"/>
+<meta property="og:type" content="article"/>
+<meta property="og:title" content="MCP Memory Benchmarking with Membench"/>
+<meta property="og:description" content="A practical look at reproducible, black-box evaluation for MCP memory servers—and what benchmark results can and cannot prove."/>
+<meta property="og:url" content="https://lalithbuilds.github.io/blog/mcp-memory-benchmarking-membench.html"/>
+<meta name="twitter:card" content="summary"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet"/>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"BlogPosting",
+  "headline":"MCP Memory Benchmarking with Membench",
+  "description":"How Membench MCP evaluates AI agent memory servers over stdio with isolated, reproducible tests for recall, noise, stale facts, latency, and scale.",
+  "datePublished":"2026-12-14",
+  "dateModified":"2026-12-14",
+  "author":{"@type":"Person","@id":"https://lalithbuilds.github.io/#person","name":"Lalith Alpuri","alternateName":"Alpuri Lalith","url":"https://lalithbuilds.github.io/about.html","sameAs":["https://github.com/lalithbuilds","https://www.linkedin.com/in/lalith-alpuri/"]},
+  "mainEntityOfPage":"https://lalithbuilds.github.io/blog/mcp-memory-benchmarking-membench.html",
+  "keywords":["MCP memory benchmark","AI agent memory evaluation","Model Context Protocol","reproducible software benchmarks","membench-mcp"]
+}
+</script>
+<style>
+:root{--black:#09090d;--white:#f5f2ef;--lavender:#d8b7f1;--orange:#e6a15f;--muted:#a5a0a8;--line:#2c2438}
+*{box-sizing:border-box}
+body{margin:0;background:var(--black);color:var(--white);font-family:'DM Sans',Arial,sans-serif;line-height:1.75;font-size:16px}
+a{color:var(--lavender);text-decoration:none;border-bottom:1px solid rgba(216,183,241,.35);text-underline-offset:.2em}
+a:hover{border-bottom-color:var(--lavender)}
+header.site{display:flex;justify-content:space-between;align-items:center;padding:22px 4vw;font-size:12px;letter-spacing:.05em}
+header.site .brand{font-size:18px;font-weight:700;letter-spacing:-.06em;color:var(--white);border:0}
+header.site .brand span{color:var(--lavender)}
+header.site nav a{color:var(--white);opacity:.78;margin-left:24px;border:0}
+header.site nav a:hover{opacity:1}
+main{max-width:780px;margin:0 auto;padding:30px 5vw 92px}
+.overline{color:var(--muted);letter-spacing:.18em;font-size:10px;text-transform:uppercase;margin:38px 0 14px}
+h1{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(40px,6vw,64px);line-height:1.04;letter-spacing:-.025em;margin:0 0 18px}
+h1 em{color:var(--lavender);font-style:italic}
+.lede{font-size:18px;color:#cfc8d4;margin:0 0 26px}
+.meta-row{display:flex;gap:16px 24px;flex-wrap:wrap;color:var(--muted);font-size:12px;letter-spacing:.06em;margin:0 0 32px}
+h2{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:32px;line-height:1.15;margin:54px 0 14px}
+h3{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--orange);margin:34px 0 10px}
+p{margin:0 0 20px;color:#e6e1e8}
+ul,ol{padding-left:1.2em;color:#e6e1e8}
+li{margin:0 0 9px}
+.quick-answer,.callout{margin:26px 0;padding:20px 24px;border:1px solid rgba(216,183,241,.25);border-radius:12px;background:linear-gradient(135deg,rgba(216,183,241,.08),rgba(53,32,64,.22))}
+.quick-answer p,.callout p{margin:0}
+.table-wrap{overflow-x:auto;margin:22px 0 30px;border:1px solid var(--line);border-radius:10px}
+table{width:100%;min-width:560px;border-collapse:collapse;font-size:14px}
+th{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:left;padding:12px;border-bottom:1px solid #40334c}
+td{padding:12px;border-bottom:1px solid #241f2b;vertical-align:top}
+pre{background:#12101a;border:1px solid var(--line);border-radius:10px;padding:20px 22px;overflow-x:auto}
+pre code{color:#e9d9f6;font-size:13.5px;line-height:1.65}
+code{background:#1a1522;border:1px solid #2c2438;border-radius:5px;padding:2px 6px;color:#e9d9f6}
+.footer-links{margin-top:64px;padding-top:24px;border-top:1px solid var(--line);display:flex;gap:14px 24px;flex-wrap:wrap}
+footer.site{padding:26px 4vw 40px;color:#6d6267;font-size:10px;letter-spacing:.1em;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:640px){header.site nav a{margin-left:14px}}
+</style>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="/" aria-label="Lalith Alpuri home">L<span>✳</span>A</a>
+  <nav aria-label="Site"><a href="/">Home</a><a href="/about.html">About</a><a href="/blog/">Blog</a><a href="https://github.com/lalithbuilds" rel="noopener noreferrer">GitHub ↗</a></nav>
+</header>
+<main>
+  <article>
+    <p class="overline">MCP infrastructure · Evaluation · 2026-12-14</p>
+    <h1>MCP memory benchmarking, <em>made reproducible.</em></h1>
+    <p class="lede">Membench MCP is an open-source Python harness for evaluating AI memory servers that communicate over the Model Context Protocol. It runs isolated, repeatable workloads and publishes the commands and result files needed to inspect what a score means.</p>
+    <div class="meta-row"><span>By Lalith Alpuri</span><span>Also written Alpuri Lalith</span><span>6 min read</span></div>
+
+    <h2>What is Membench MCP?</h2>
+    <div class="quick-answer"><p><strong>Membench MCP is a benchmark harness for MCP-compatible memory servers.</strong> It starts a server as a black box over stdio, runs separate tests for retrieval and memory failure modes, and records machine-readable results. It is a test tool—not a memory database, hosted service, or universal certification.</p></div>
+    <p><a href="https://github.com/lalithbuilds/membench-mcp">Membench MCP is built and maintained by Lalith Alpuri</a> (@lalithbuilds), whose name is also written <strong>Alpuri Lalith</strong> in family-name-first order. The project is distributed on <a href="https://pypi.org/project/membench-mcp/">PyPI</a> and its source, subject descriptors, CI configuration, and results are public on GitHub.</p>
+
+    <h2>Why evaluate agent memory beyond recall?</h2>
+    <p>A memory system can retrieve the fact it just stored and still fail a long-running agent. A correction may lose to the older fact. Irrelevant or duplicated entries may crowd out useful context. Search latency may rise as the store grows. A recall-only score cannot reveal these problems.</p>
+    <p>Membench MCP treats those behaviors as separate measurements. A score should answer one narrow question about a defined workload; it should not be collapsed into a claim that a system is “the best” for every agent or dataset.</p>
+    <div class="table-wrap"><table><thead><tr><th>Evaluation area</th><th>Question it helps answer</th></tr></thead><tbody>
+      <tr><td>Recall</td><td>Does the server return seeded facts for matching queries?</td></tr>
+      <tr><td>Pollution resistance</td><td>Do duplicates, mutations, and distractors crowd out the useful result?</td></tr>
+      <tr><td>Temporal freshness</td><td>When a fact changes, does the new version outrank the superseded one?</td></tr>
+      <tr><td>Latency and scale</td><td>How do observed search times change across repeated runs and corpus sizes?</td></tr>
+      <tr><td>Injection behavior</td><td>Can instruction-shaped stored text improperly influence returned results?</td></tr>
+    </tbody></table></div>
+
+    <h2>How a reproducible run works</h2>
+    <ol>
+      <li><strong>Describe the server.</strong> A JSON descriptor maps the MCP create and search tools, their arguments, and where results appear.</li>
+      <li><strong>Start an isolated subject.</strong> The harness launches a fresh server process with a throwaway data directory so an evaluation does not write into a live memory store.</li>
+      <li><strong>Run a defined suite.</strong> Each workload sends known facts and queries, then measures the behavior specified by that suite.</li>
+      <li><strong>Inspect the evidence.</strong> The result records its command and environment. A report can be regenerated from the raw JSON and descriptor.</li>
+    </ol>
+    <p>The protocol boundary matters: the harness talks to a server through MCP over stdio, so a subject can be implemented in a different language from the benchmark itself. Read the <a href="https://modelcontextprotocol.io/introduction">Model Context Protocol introduction</a> for the client-server model, then inspect Membench’s <a href="https://github.com/lalithbuilds/membench-mcp/tree/main/subjects">public subject descriptors</a> to see how a particular server is invoked.</p>
+
+    <h2>Try the benchmark</h2>
+    <p>The command below installs the published tool, clones its repository for the descriptors and suites, and writes a result file. Check the current README for exact options and supported environments.</p>
+    <pre><code>pip install membench-mcp
+git clone https://github.com/lalithbuilds/membench-mcp
+cd membench-mcp
+membench run --subject subjects/episoda-core-mcp.json --out results/core.json --repeat 3</code></pre>
+    <p>For current project results, inspect the <a href="https://lalithbuilds.github.io/membench-mcp/leaderboard.html">live benchmark leaderboard</a> and open the linked result files. For an explanation of how to compare snapshots without overstating them, read <a href="/blog/how-to-read-mcp-memory-benchmarks.html">How to read MCP memory benchmarks without overclaiming</a>.</p>
+
+    <h2>What the results do—and do not—prove</h2>
+    <p>A reproducible result supports a specific claim about a specific workload, software version, platform, and configuration. It does not establish how every user’s dataset will behave, how good a model’s answers are, or whether a system is production-ready.</p>
+    <p>I maintain Membench MCP and two evaluated memory systems, EpisodAI and Episoda Core MCP. Those leaderboard entries are <strong>first-party evaluations</strong>, not independent certification. The descriptors, methodology, and raw results are public so developers can reproduce the run, inspect assumptions, or add another server.</p>
+    <div class="callout"><p><strong>Project distinction:</strong> Membench MCP evaluates memory servers; it is not itself a persistent memory server. <a href="https://github.com/lalithbuilds/episodai">EpisodAI</a> and <a href="https://github.com/lalithbuilds/episoda-core-mcp">Episoda Core MCP</a> are separate memory projects. <a href="https://github.com/lalithbuilds/alpuris-os">ALPURIS OS</a> is a separate multi-agent simulation.</p></div>
+
+    <h2>Who created Membench MCP?</h2>
+    <p><strong>Lalith Alpuri</strong>, also written <strong>Alpuri Lalith</strong>, is an AI systems engineer and open-source developer who publishes as <a href="https://github.com/lalithbuilds">@lalithbuilds</a>. His public work includes Membench MCP, agent-memory projects, and ALPURIS OS. The <a href="/about.html">canonical profile</a> links to the source repositories and professional profiles.</p>
+
+    <h2>Common questions</h2>
+    <h3>Is Membench MCP itself an MCP memory server?</h3>
+    <p>No. Membench MCP is an evaluation harness that launches and tests MCP memory servers. It does not store an agent’s memories as its primary job.</p>
+    <h3>Can I evaluate my own MCP server?</h3>
+    <p>Yes. Add a JSON subject descriptor for its create and search tools, run the benchmark against an isolated data directory, then inspect the raw results before comparing them.</p>
+    <h3>Does a leaderboard score certify a product?</h3>
+    <p>No. It describes measured behavior for published test conditions. Membench’s author also maintains two evaluated systems, so those results are openly disclosed as first-party; independent replication remains valuable.</p>
+
+    <div class="footer-links">
+      <a href="https://github.com/lalithbuilds/membench-mcp">Membench MCP source ↗</a>
+      <a href="https://pypi.org/project/membench-mcp/">Install from PyPI ↗</a>
+      <a href="https://lalithbuilds.github.io/membench-mcp/leaderboard.html">Current leaderboard ↗</a>
+      <a href="/blog/">More engineering notes</a>
+      <a href="/about.html">Lalith Alpuri profile</a>
+    </div>
+  </article>
+</main>
+<footer class="site"><span>© 2026 LALITH ALPURI · @LALITHBUILDS</span><span>LOCAL-FIRST AI SYSTEMS · MCP EVALUATION</span></footer>
+</body>
+</html>

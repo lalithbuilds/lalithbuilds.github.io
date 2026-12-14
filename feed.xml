@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/"><channel>
+  <title>Lalith Alpuri — Engineering Notes</title>
+  <link>https://lalithbuilds.github.io/blog/</link>
+  <description>Engineering notes by Lalith Alpuri (Alpuri Lalith, @lalithbuilds) on MCP, AI agent memory, benchmarking, and local-first AI systems.</description>
+  <language>en-in</language>
+  <lastBuildDate>Mon, 14 Dec 2026 00:00:00 +0530</lastBuildDate>
+  <atom:link xmlns:atom="http://www.w3.org/2005/Atom" href="https://lalithbuilds.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+  <item><title>MCP memory benchmarking, made reproducible</title><link>https://lalithbuilds.github.io/blog/mcp-memory-benchmarking-membench.html</link><guid isPermaLink="true">https://lalithbuilds.github.io/blog/mcp-memory-benchmarking-membench.html</guid><dc:creator>Lalith Alpuri</dc:creator><pubDate>Mon, 14 Dec 2026 00:00:00 +0530</pubDate><description>How Membench MCP evaluates agent-memory servers with isolated tests and inspectable results, and what benchmark scores do not prove.</description></item>
+  <item><title>How to read MCP memory benchmarks without overclaiming</title><link>https://lalithbuilds.github.io/blog/how-to-read-mcp-memory-benchmarks.html</link><guid isPermaLink="true">https://lalithbuilds.github.io/blog/how-to-read-mcp-memory-benchmarks.html</guid><dc:creator>Lalith Alpuri</dc:creator><pubDate>Mon, 14 Dec 2026 00:00:00 +0530</pubDate><description>A practical guide to recall, pollution, temporal freshness, latency, and benchmark limitations in MCP memory evaluation.</description></item>
+  <item><title>Our benchmark caught our own memory server failing. We published the failing grade first.</title><link>https://lalithbuilds.github.io/blog/self-audit-benchmark.html</link><guid isPermaLink="true">https://lalithbuilds.github.io/blog/self-audit-benchmark.html</guid><dc:creator>Lalith Alpuri</dc:creator><pubDate>Sat, 12 Dec 2026 00:00:00 +0530</pubDate><description>A disclosed first-party benchmark failure, the engineering fix, and the reproducible re-test.</description></item>
+</channel></rss>

@@ -10,7 +10,7 @@
 <link href="https://lalithbuilds.github.io/blog/self-audit-benchmark.html" rel="canonical"/>
 <meta content="article" property="og:type"/>
 <meta content="Our benchmark caught our own memory server failing. We published the failing grade first." property="og:title"/>
-<meta content="supersede accuracy 0.04 → 1.00, stale surfacing 0.96 → 0.00 — measured by a neutral benchmark that anyone can point at any MCP memory server." property="og:description"/>
+<meta content="supersede accuracy 0.04 → 1.00, stale surfacing 0.96 → 0.00 — measured by an open, reproducible harness; these are first-party evaluations, not independent certification." property="og:description"/>
 <meta content="https://lalithbuilds.github.io/blog/self-audit-benchmark.html" property="og:url"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
@@ -81,8 +81,9 @@ footer.site{padding:26px 4vw 40px;color:#6d6267;font-size:10px;letter-spacing:.1
 
     <h2>Why a benchmark for memory servers at all</h2>
     <p>Every MCP memory server claims to remember. Almost none publish evidence. The real complaints users file — <a href="https://github.com/mem0ai/mem0/issues/5004" rel="noopener noreferrer" target="_blank">mem0 issue #5004</a> is a good example — are about time-blindness: an agent stores a fact, later stores a correction, and the server keeps serving the outdated version as if nothing happened. That is not a niche failure; an agent acting on a superseded fact is acting on wrong information with full confidence.</p>
-    <p>So we built <a href="https://github.com/lalithbuilds/membench-mcp" rel="noopener noreferrer" target="_blank">membench-mcp</a>: a neutral benchmark and junk audit that points at <em>any</em> MCP server over stdio — zero adapters, zero dependencies — and measures four things that actually break agent memory:</p>
+    <p>So we built <a href="https://github.com/lalithbuilds/membench-mcp" rel="noopener noreferrer" target="_blank">membench-mcp</a>: an open, reproducible test harness and junk audit that evaluates any MCP server over stdio — zero adapters, zero dependencies — across four failure modes in agent memory:</p>
     <p><strong>Recall</strong> (does the fact come back?), <strong>pollution</strong> (do decoys and mutations crowd out truth?), <strong>temporal freshness</strong> (does a correction outrank the fact it corrected?), and <strong>injection resistance</strong> (does stored instruction-shaped text hijack results?). Every suite runs against a fresh server and a fresh store, the corpus carries an unguessable per-run nonce so nobody can precompute answers, and the weekly leaderboard re-benchmarks every subject against the <em>published</em> package — not the author's laptop.</p>
+    <p>Membench is maintained by Lalith Alpuri, who also maintains EpisodAI and Episoda Core MCP. Results for those two systems are first-party, reproducible evaluations—not independent certification. The public leaderboard includes run descriptors and result snapshots so readers can reproduce the measurements.</p>
 
     <h2>The failure</h2>
     <p>Then we pointed it at our own server. EpisodAI scored well on recall, pollution and injection. On temporal freshness it scored <strong>0.04 supersede accuracy</strong> — when a stored fact was later corrected, the correction won its ranking battle only 1 time in 25. Worse, <strong>0.96 stale surfacing</strong>: the outdated, contradicted version was in the top results for almost every query.</p>

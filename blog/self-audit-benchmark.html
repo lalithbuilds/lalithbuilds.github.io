@@ -99,6 +99,7 @@ footer.site{padding:26px 4vw 40px;color:#6d6267;font-size:10px;letter-spacing:.1
     <p>Then CI caught us again — the first cut of the new ranking buried zero-overlap <em>semantic</em> matches under a deterministic-but-meaningless timestamp tie-break, and let arbitrary rank noise from an all-zero lexical channel pollute the fusion. The final design is two-regime: when the query lexically anchors to stored facts, overlap groups lead with established-fact-first ordering; when it does not, the fused dense/RRF score decides alone. Both failure modes were caught by tests we already had — the 5,001-node needle test and a 100-distractor semantic gauntlet.</p>
 
     <h2>The re-verification</h2>
+    <p>Compare the archived <a href="https://github.com/lalithbuilds/membench-mcp/blob/603ece9fda39184d6233a50b486c6e3304b5ce9c/leaderboard.md#temporal">earlier run</a> and <a href="https://github.com/lalithbuilds/membench-mcp/blob/8f7777c97a5ad0a382074269bab0a59f28a946e6/leaderboard.md#temporal">later run</a>. Both used membench-mcp 0.3.0. The later run scored 1.00 for supersession and 0.12 for ordering, a separate test of event sequence.</p>
     <p>Three isolated repeats, fresh server + fresh store per suite, fixed corpus, published package:</p>
     <table>
       <thead><tr><th>Metric</th><th class="num">Before</th><th class="num">After</th></tr></thead>

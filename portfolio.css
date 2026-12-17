@@ -490,3 +490,6 @@ button:focus-visible,a:focus-visible{outline-color:var(--signal)}
   .hero{padding-top:168px}
 }
 .profile-page p a,.profile-page .profile-links a,.profile-page .profile-footer a,.profile-page .profile-breadcrumb a{text-decoration:underline;text-underline-offset:.2em}
+.toolkit-grid>.level-card--last{grid-column:2/4}
+.toolkit-note{margin:28px 3.4vw 0;max-width:760px;font-size:14px;line-height:1.65;color:#405444}
+@media(max-width:480px){.toolkit-grid>.level-card--last{grid-column:auto}}
